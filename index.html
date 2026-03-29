@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Telecommande universelle web installable pour piloter TV, audio, lumieres et streaming."
+    />
+    <meta name="theme-color" content="#112a46" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Telecommande Universelle</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Maison connectee</p>
+          <h1>Telecommande universelle</h1>
+          <p class="hero-text">
+            Une interface web tactile, pensee pour etre installee comme application
+            sur mobile, tablette ou ordinateur, avec detection reelle des appareils
+            presents sur le reseau local.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="scanButton" class="install-button">Scanner le reseau</button>
+          <button id="installButton" class="install-button" hidden>
+            Installer l'application
+          </button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="device-panel glass">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Appareils</p>
+              <h2>Decouverte locale</h2>
+            </div>
+            <span class="connection-state" id="connectionState">Pret</span>
+          </div>
+          <p class="panel-help" id="networkSummary">
+            Aucun scan lance. L'application peut rechercher TV, box, enceintes et
+            autres appareils IP visibles sur le LAN.
+          </p>
+          <p class="panel-help warning-text" id="launchHint" hidden>
+            Cette page a ete ouverte directement comme fichier local. Pour activer
+            le scan reseau reel, lance plutot <strong>launch.bat</strong>.
+          </p>
+          <div class="device-grid" id="deviceGrid"></div>
+        </section>
+
+        <section class="remote-panel glass">
+          <div class="remote-top">
+            <div>
+              <p class="section-label">Controle central</p>
+              <h2 id="activeDeviceName">Salon TV</h2>
+            </div>
+            <div class="status-pill" id="activeDeviceStatus">Actif</div>
+          </div>
+
+          <section class="pairing-panel" id="pairingPanel" hidden>
+            <div class="panel-header">
+              <div>
+                <p class="section-label">Pairage TV</p>
+                <h2>Android TV / Bouygues 4K</h2>
+              </div>
+              <span class="connection-state" id="pairingState">Non pairee</span>
+            </div>
+            <p class="panel-help" id="pairingHelp">
+              Selectionne une TV compatible puis lance le pairage pour saisir le code affiche a l'ecran.
+            </p>
+            <div class="pairing-actions">
+              <button id="pairingStartButton" class="ghost-button" type="button">
+                Lancer le pairage
+              </button>
+              <input
+                id="pairingCodeInput"
+                class="pairing-input"
+                type="text"
+                maxlength="8"
+                placeholder="Code TV"
+                autocomplete="one-time-code"
+              />
+              <button id="pairingSubmitButton" class="install-button" type="button">
+                Valider le code
+              </button>
+            </div>
+            <p class="panel-help" id="pairingHint">
+              Astuce: clique sur lancer seulement quand tu es pret a lire le code. Le champ est preactive pour coller ou taper immediatement.
+            </p>
+          </section>
+
+          <div class="power-row">
+            <button class="power-button" data-action="power">
+              Marche / Arret
+            </button>
+            <button class="ghost-button" data-action="mute">Muet</button>
+            <button class="ghost-button" data-action="home">Accueil</button>
+          </div>
+
+          <div class="remote-grid">
+            <section class="control-card">
+              <h3>Navigation</h3>
+              <div class="dpad">
+                <button data-action="up">▲</button>
+                <button data-action="ok" class="ok-button">OK</button>
+                <button data-action="left">◀</button>
+                <button data-action="down">▼</button>
+                <button data-action="right">▶</button>
+              </div>
+            </section>
+
+            <section class="control-card">
+              <h3>Volume & chaines</h3>
+              <div class="rockers">
+                <div class="rocker">
+                  <span>Volume</span>
+                  <div>
+                    <button data-action="volume-up">+</button>
+                    <button data-action="volume-down">-</button>
+                  </div>
+                </div>
+                <div class="rocker">
+                  <span>Chaine</span>
+                  <div>
+                    <button data-action="channel-up">+</button>
+                    <button data-action="channel-down">-</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="control-card">
+              <h3>Clavier numerique</h3>
+              <div class="number-pad" id="numberPad"></div>
+            </section>
+
+            <section class="control-card">
+              <h3>Lecture</h3>
+              <div class="media-controls">
+                <button data-action="previous">⏮</button>
+                <button data-action="play-pause" class="ok-button">⏯</button>
+                <button data-action="next">⏭</button>
+                <button data-action="rewind">⏪</button>
+                <button data-action="record">⏺</button>
+                <button data-action="forward">⏩</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <aside class="side-panel glass">
+          <section class="scene-card">
+            <div class="panel-header">
+              <div>
+                <p class="section-label">Scenes</p>
+                <h2>Actions intelligentes</h2>
+              </div>
+            </div>
+            <p class="panel-help">
+              Les scenes envoient maintenant une requete au serveur local pour etre
+              reliees ensuite a une vraie API domotique.
+            </p>
+            <div class="scene-list" id="sceneList"></div>
+          </section>
+
+          <section class="history-card">
+            <div class="panel-header">
+              <div>
+                <p class="section-label">Historique</p>
+                <h2>Dernieres commandes</h2>
+              </div>
+              <button id="clearHistory" class="text-button">Vider</button>
+            </div>
+            <ul id="historyList" class="history-list"></ul>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <template id="deviceCardTemplate">
+      <button class="device-card">
+        <span class="device-type"></span>
+        <strong class="device-name"></strong>
+        <small class="device-meta"></small>
+      </button>
+    </template>
+
+    <template id="sceneButtonTemplate">
+      <button class="scene-button">
+        <strong class="scene-name"></strong>
+        <span class="scene-description"></span>
+      </button>
+    </template>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

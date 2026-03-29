@@ -1,0 +1,17 @@
+{
+  "name": "telecommande-universelle",
+  "version": "1.0.0",
+  "description": "Cette application est une telecommande universelle web en HTML, CSS et JavaScript, prevue pour etre installable comme application via les fonctionnalites PWA.",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "androidtv-remote": "^1.0.10"
+  }
+}
