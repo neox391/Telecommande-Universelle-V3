@@ -26,7 +26,26 @@
 
 ## 🚀 Installation Rapide
 
-### Mode 1: Sans serveur (Recommandé pour iPhone)
+### Mode 1: Sans serveur (Recommandé pour iPhone) ⭐
+
+**Windows (double-cliquez):**
+```bash
+launch-iphone.bat
+# OU
+.\launch-iphone.ps1
+```
+
+**macOS/Linux:**
+```bash
+./launch-iphone.sh
+```
+
+L'app s'affiche automatiquement. Ensuite sur iPhone:
+- Safari → `http://192.168.1.XXX:8080`
+- Partager → Ajouter à l'écran d'accueil
+- Installez comme app!
+
+**Ou manuellement:**
 ```bash
 # Démarrez un serveur HTTP simple une fois
 python -m http.server 8080

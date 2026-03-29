@@ -1,44 +1,33 @@
 # 🚀 DÉMARRAGE RAPIDE - iPhone sans PC
 
-## Scénarios d'utilisation
+## ⚡ Lancement instant (3 clics!)
 
-### Scénario 1: L'app est sur votre PC (Windows)
-```powershell
-# Lancez le serveur (optionnel)
-node server.js
+### Méthode 1: Avec le script (RECOMMANDÉ) ⭐
 
-# Puis accédez via:
-# http://192.168.1.XXX:8080
+**Windows:**
+```bash
+# Double-cliquez sur:
+launch-iphone.bat
+
+# OU dans PowerShell:
+.\launch-iphone.ps1
 ```
 
-Ou lancez simplement `launch.bat`
-
----
-
-### Scénario 2: L'app est sur un serveur/NAS en ligne
-```
-https://votre-domaine.com/telecommande
+**macOS/Linux:**
+```bash
+chmod +x launch-iphone.sh
+./launch-iphone.sh
 ```
 
-Installez-la normalement comme PWA sur iPhone
-
----
-
-### Scénario 3: Utilisation 100% locale (recommandé)
-1. **Utilisez un hébergement local** (serveur HTTP simple)
-2. **Google Chrome**: Allez sur `file:///path/to/index.html`
-3. **Safari iPhone**: Utilisez un serveur Python/Node simple
+### Méthode 2: Manuel
 
 ```bash
-# Démarrer un serveur Python simple
-python -m http.server 8000
-
-# Puis allez sur http://192.168.1.XXX:8000
+python -m http.server 8080
 ```
 
 ---
 
-## Configuration iPhone (Étapes faciles)
+## 📱 Ensuite, sur l'iPhone...
 
 ### 1️⃣ Sur le même WiFi
 - iPhone **doit** être sur le **même WiFi** que les appareils
